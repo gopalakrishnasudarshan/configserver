@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: configserver
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/gopalakrishnasudarshan/config-git-repo.git
+          clone-on-start: true
+
+  security:
+    user:
+      name: root
+      password: secret
+
+
+server:
+  port: 9091
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+
+
+
